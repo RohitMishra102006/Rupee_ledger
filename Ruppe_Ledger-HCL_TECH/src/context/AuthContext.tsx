@@ -23,7 +23,7 @@ export function mapFirebaseAuthError(error: any): string | null {
     case 'auth/popup-blocked':
       return 'Your browser blocked the Google Sign-In popup. Please allow popups for this site and click "Continue with Google" again.';
     case 'auth/unauthorized-domain':
-      return 'This preview domain is not yet authorized in Firebase Authentication settings. You can continue using RupeeLedger in local preview mode.';
+      return 'This preview domain is not yet authorized in Firebase Authentication settings. You can continue using ArthLedger in local preview mode.';
     case 'auth/network-request-failed':
       return 'Network error while connecting to Google Sign-In. Check your internet connection and retry.';
     case 'auth/account-exists-with-different-credential':

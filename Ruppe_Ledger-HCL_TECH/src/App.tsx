@@ -315,12 +315,12 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0B1120] text-slate-100 flex">
+    <div className="min-h-screen bg-[radial-gradient(circle_at_top_right,_rgba(124,58,237,0.10),_transparent_32%),#080D18] text-slate-100 flex">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:flex lg:w-[252px] lg:shrink-0 flex-col border-r border-slate-800 bg-[#0F172A]">
         <div className="flex h-16 items-center px-6 border-b border-slate-800">
           <span className="text-lg font-bold tracking-tight text-slate-100 whitespace-nowrap">
-            RupeeLedger
+            Arth<span className="text-violet-400">Ledger</span>
           </span>
         </div>
 
@@ -420,7 +420,7 @@ export default function App() {
           />
           <div className="relative z-10 w-64 max-w-[80vw] bg-[#0F172A] border-r border-slate-800 flex flex-col">
             <div className="flex h-16 items-center justify-between px-5 border-b border-slate-800">
-              <span className="text-base font-bold text-slate-100">RupeeLedger</span>
+              <span className="text-base font-bold text-slate-100">ArthLedger</span>
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(false)}
@@ -638,10 +638,10 @@ export default function App() {
                     data-testid="kpi-total-spend"
                     className="mt-2 text-2xl font-bold font-mono tabular-nums text-slate-100"
                   >
-                    {syncLoading ? '—' : formatINR(kpis.totalSpend)}
+                    {syncLoading ? 'â€”' : formatINR(kpis.totalSpend)}
                   </div>
                   <div className="mt-1.5 text-xs text-slate-400">
-                    {kpis.transactionCount - kpis.refundCount} debit entries · {selectedMonthLabel}
+                    {kpis.transactionCount - kpis.refundCount} debit entries Â· {selectedMonthLabel}
                   </div>
                 </div>
 
@@ -654,7 +654,7 @@ export default function App() {
                       data-testid="kpi-net-spend"
                       className="text-2xl font-bold font-mono tabular-nums text-sky-400"
                     >
-                      {syncLoading ? '—' : formatINR(kpis.netSpend)}
+                      {syncLoading ? 'â€”' : formatINR(kpis.netSpend)}
                     </div>
                     {!syncLoading && kpis.budgetUtilizationPct >= 80 && (
                       <span
@@ -666,7 +666,7 @@ export default function App() {
                         }`}
                       >
                         <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
-                        {kpis.budgetUtilizationPct > 100 ? 'Over limit' : '≥80% used'}
+                        {kpis.budgetUtilizationPct > 100 ? 'Over limit' : 'â‰¥80% used'}
                       </span>
                     )}
                   </div>
@@ -683,7 +683,7 @@ export default function App() {
                     data-testid="kpi-total-refunds"
                     className="mt-2 text-2xl font-bold font-mono tabular-nums text-emerald-400"
                   >
-                    {syncLoading ? '—' : formatINR(kpis.totalRefunds)}
+                    {syncLoading ? 'â€”' : formatINR(kpis.totalRefunds)}
                   </div>
                   <div className="mt-1.5 text-xs text-slate-400">
                     {kpis.refundCount} negative credit adjustments
@@ -701,7 +701,7 @@ export default function App() {
                         kpis.budgetBreachCount > 0 ? 'text-red-400' : 'text-emerald-400'
                       }`}
                     >
-                      {syncLoading ? '—' : kpis.budgetBreachCount}
+                      {syncLoading ? 'â€”' : kpis.budgetBreachCount}
                     </div>
                     {!syncLoading && (
                       <BudgetThresholdTooltip
@@ -712,8 +712,8 @@ export default function App() {
                   </div>
                   <div className="mt-1.5 text-xs text-slate-400">
                     {kpis.budgetBreachCount > 0
-                      ? 'Over budget · category-months above ceiling'
-                      : 'Within limit · zero category breaches'}
+                      ? 'Over budget Â· category-months above ceiling'
+                      : 'Within limit Â· zero category breaches'}
                   </div>
                 </div>
               </section>
@@ -746,7 +746,7 @@ export default function App() {
                     onClick={() => setActiveView('ledger')}
                     className="text-xs font-medium text-sky-400 hover:text-sky-300 transition-colors whitespace-nowrap"
                   >
-                    View full ledger &amp; audit →
+                    View full ledger &amp; audit â†’
                   </button>
                 </div>
                 <div className="overflow-x-auto">

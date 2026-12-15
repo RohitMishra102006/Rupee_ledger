@@ -196,7 +196,7 @@ function formatDate(year: number, month: number, day: number): string {
   return `${year}-${pad2(month)}-${pad2(day)}`;
 }
 
-export function generateRawExpensesDataset(seed = 202604): RawExpenseRow[] {
+export function generateRawExpensesDataset(seed = 202612): RawExpenseRow[] {
   const rand = mulberry32(seed);
   const rows: RawExpenseRow[] = [];
   let rowId = 1;

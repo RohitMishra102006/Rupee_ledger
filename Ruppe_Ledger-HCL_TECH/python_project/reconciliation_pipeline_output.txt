@@ -1,0 +1,11 @@
+1/3 Loading input expense CSV: sample_expenses_variant.csv...
+2/3 Cleaning edge cases, handling refunds/boundaries, and reconciling monthly totals...
+3/3 Loading cleaned data and monthly budgets into SQLite (expenses.db)...
+
+=== MONTHLY RECONCILIATION SUMMARY (PASS) ===
+2026-05: 20 rows | Net INR 102500.65 | Budget INR 88000.00 | Variance INR 14500.65 | Status BREACHED | Reconciliation PASS
+2026-06: 20 rows | Net INR 74486.98 | Budget INR 88000.00 | Variance INR -13513.02 | Status NEAR_LIMIT | Reconciliation PASS
+2026-07: 21 rows | Net INR 114270.65 | Budget INR 88000.00 | Variance INR 26270.65 | Status BREACHED | Reconciliation PASS
+2026-08: 20 rows | Net INR 85347.48 | Budget INR 88000.00 | Variance INR -2652.52 | Status NEAR_LIMIT | Reconciliation PASS
+
+Done! Exported cleaned_expenses.csv (81 rows), reconciliation_summary.csv, and data_quality_report.md.

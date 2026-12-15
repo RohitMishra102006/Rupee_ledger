@@ -9,7 +9,7 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #0B1120;
+    background-color: #080D18;
     color: #F8FAFC;
     color-scheme: dark;
   }

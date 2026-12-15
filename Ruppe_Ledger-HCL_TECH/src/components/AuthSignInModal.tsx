@@ -100,14 +100,14 @@ export function AuthSignInModal({
           {/* Brand Lockup */}
           <div className="flex items-center gap-3">
             <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-500/35 bg-emerald-500/10 text-emerald-400 font-bold text-xl font-sans shrink-0">
-              ₹
+              â‚¹
             </div>
             <div>
               <h2
                 id="auth-modal-title"
                 className="text-lg font-bold tracking-tight text-slate-100"
               >
-                Sign in to RupeeLedger
+                Sign in to ArthLedger
               </h2>
               <p className="text-xs text-slate-400 mt-0.5">
                 Sync your personal INR expense ledger with Google
@@ -136,7 +136,7 @@ export function AuthSignInModal({
                   Custom Monthly Category Ceilings
                 </div>
                 <p className="text-slate-400 mt-0.5 leading-relaxed">
-                  Your ₹ budget thresholds, ≥80% alerts, and OLS end-of-month projections stay synced across devices.
+                  Your â‚¹ budget thresholds, â‰¥80% alerts, and OLS end-of-month projections stay synced across devices.
                 </p>
               </div>
             </div>
@@ -190,7 +190,7 @@ export function AuthSignInModal({
 
             {signingIn && (
               <p className="text-center text-[11px] text-slate-400 leading-relaxed">
-                A verified Google popup opened to choose your account. If you don’t see it, check behind this browser window or allow popups.
+                A verified Google popup opened to choose your account. If you donâ€™t see it, check behind this browser window or allow popups.
               </p>
             )}
 
@@ -207,7 +207,7 @@ export function AuthSignInModal({
           {/* Security Footer */}
           <div className="mt-5 flex items-center justify-center gap-1.5 text-[11px] text-slate-500">
             <Lock className="h-3 w-3 shrink-0" />
-            <span>Secured by Firebase Authentication · Read/write access scoped to your account</span>
+            <span>Secured by Firebase Authentication Â· Read/write access scoped to your account</span>
           </div>
         </div>
       </div>

@@ -485,7 +485,7 @@ async function startServer() {
   }
 
   app.listen(PORT, '0.0.0.0', () => {
-    console.log(`RupeeLedger server listening on http://localhost:${PORT}`);
+    console.log(`ArthLedger server listening on http://localhost:${PORT}`);
   });
 }
 

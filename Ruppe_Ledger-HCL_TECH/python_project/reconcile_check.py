@@ -1,13 +1,13 @@
 """
-RupeeLedger — Standalone Monthly Reconciliation & Budget Breach Verifier
-Domain: Banking & Finance (Currency: INR ₹)
+ArthLedger â€” Standalone Monthly Reconciliation & Budget Breach Verifier
+Domain: Banking & Finance (Currency: INR â‚¹)
 
 Independently audits raw source CSV totals against cleaned ETL outputs and runs
 explicit PASS/FAIL assertions covering:
   1. Zero off-by-one-month drift across 28/30/31st & 23:59:59 / 00:00:00 boundaries
   2. Normalization of missing / blank / whitespace / NULL / N/A / uncategorized / Unknown values
   3. Refund sign integrity (negative amounts separated from gross spend)
-  4. Exact monthly reconciliation (Cleaned Net == Raw Net - Duplicate Net, variance <= ₹0.01)
+  4. Exact monthly reconciliation (Cleaned Net == Raw Net - Duplicate Net, variance <= â‚¹0.01)
   5. Monthly ceiling and category-level budget breach detection (BREACHED / NEAR_LIMIT / WITHIN_BUDGET)
 
 Uses Pandas when installed, with a seamless Python standard-library fallback.
@@ -427,7 +427,7 @@ def _format_table(rows: List[Dict[str, Any]], cols: List[str]) -> str:
 
 def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Verify RupeeLedger monthly CSV reconciliation and budget breach assertions."
+        description="Verify ArthLedger monthly CSV reconciliation and budget breach assertions."
     )
     parser.add_argument(
         "--raw",
@@ -486,7 +486,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     )
 
     print("=" * 84)
-    print(f"RUPEELEDGER RECONCILIATION AUDIT — SOURCE: {raw_path.name}")
+    print(f"RUPEELEDGER RECONCILIATION AUDIT â€” SOURCE: {raw_path.name}")
     print("=" * 84)
     for name, passed, detail in checks:
         badge = "PASS" if passed else "FAIL"

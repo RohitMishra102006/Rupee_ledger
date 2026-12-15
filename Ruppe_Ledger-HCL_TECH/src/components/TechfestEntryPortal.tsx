@@ -373,7 +373,7 @@ export const TechfestEntryPortal: React.FC<TechfestEntryPortalProps> = ({
       {/* Minimal Top Bar */}
       <header className="relative z-10 flex items-center justify-between px-6 sm:px-10 py-5">
         <span className="text-lg font-bold tracking-tight text-slate-100 whitespace-nowrap">
-          RupeeLedger
+          ArthLedger
         </span>
 
         <div className="flex items-center gap-5">
@@ -538,7 +538,7 @@ export const TechfestEntryPortal: React.FC<TechfestEntryPortalProps> = ({
             aria-hidden="true"
             className="pointer-events-none absolute font-display text-4xl sm:text-5xl font-bold tracking-tight bg-gradient-to-b from-white via-emerald-200 to-sky-400 bg-clip-text text-transparent"
           >
-            ₹
+            â‚¹
           </span>
         </div>
 
@@ -548,7 +548,7 @@ export const TechfestEntryPortal: React.FC<TechfestEntryPortalProps> = ({
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-3'
           }`}
         >
-          Personal Finance Intelligence · 12-Month INR Analytics
+          Personal Finance Intelligence Â· 12-Month INR Analytics
         </p>
 
         {/* Hero Wordmark */}
@@ -557,7 +557,7 @@ export const TechfestEntryPortal: React.FC<TechfestEntryPortalProps> = ({
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'
           }`}
         >
-          RupeeLedger
+          ArthLedger
         </h1>
 
         {/* Crisp Concrete Subtitle */}

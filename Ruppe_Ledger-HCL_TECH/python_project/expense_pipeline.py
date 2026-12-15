@@ -1,7 +1,7 @@
 """
-RupeeLedger — Personal Expense Tracker & Budget Dashboard
+ArthLedger â€” Personal Expense Tracker & Budget Dashboard
 Python ETL Pipeline, Edge-Case Reconciliation & SQLite Loader
-Domain: Banking & Finance (Currency: INR ₹)
+Domain: Banking & Finance (Currency: INR â‚¹)
 
 Capabilities:
   1. Loads either a provided CSV (`--input sample_expenses.csv`) or generates the
@@ -561,7 +561,7 @@ def _clean_and_reconcile_stdlib(
     refund_total_val = float(sum((-r["amount"] for r in cleaned_rows if r["is_refund"]), Decimal("0.00")))
 
     report_lines = [
-        "# RupeeLedger — Data Quality & Monthly Reconciliation Report",
+        "# ArthLedger â€” Data Quality & Monthly Reconciliation Report",
         "",
         "## Executive Summary",
         f"- **Raw CSV Rows**: {len(raw_rows)}",
@@ -755,7 +755,7 @@ def clean_and_reconcile(
     reconciliation.reset_index().to_csv(recon_csv_path, index=False)
 
     report_lines = [
-        "# RupeeLedger — Data Quality & Monthly Reconciliation Report",
+        "# ArthLedger â€” Data Quality & Monthly Reconciliation Report",
         "",
         "## Executive Summary",
         f"- **Raw CSV Rows**: {len(raw_df)}",
@@ -872,7 +872,7 @@ def _format_stdlib_table(rows: List[Dict[str, Any]], cols: List[str]) -> str:
 
 def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="RupeeLedger Personal Expense ETL, Edge-Case Cleaning & Reconciliation Pipeline"
+        description="ArthLedger Personal Expense ETL, Edge-Case Cleaning & Reconciliation Pipeline"
     )
     parser.add_argument(
         "--input",

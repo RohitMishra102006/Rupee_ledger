@@ -1,6 +1,6 @@
-# Power BI Executive Dashboard Specification — RupeeLedger (INR ₹)
+# Power BI Executive Dashboard Specification - ArthLedger (INR ₹)
 
-**Target Deliverable:** `RupeeLedger_Budget_Dashboard.pbix` (Power BI Desktop)  
+**Target Deliverable:** `ArthLedger_Budget_Dashboard.pbix` (Power BI Desktop)  
 **Domain:** Banking & Finance — Personal Expense Tracker & Budget Dashboard  
 **Data Sources Supported:**
 1. **Oracle Database** (`oracle_sql/01_ddl_schema.sql` + `02_load_data.sql` + `04_views_and_queries.sql` — recommended Star Schema connection)
@@ -243,4 +243,4 @@ Add three horizontal slicers at the top of **Page 1 (Executive Overview)**:
 3. Build the Star Schema relationships in **Model View** and mark `DIM_DATE` as the official Date Table.
 4. Create `_Measures` and paste all DAX formulas from Section 2; confirm the 8 verification benchmarks match exactly.
 5. Assemble Page 1 (Slicers, 4 KPI Cards, Monthly Trend Line, Category Donut, Budget vs. Actual Bar, Breach Drill-Down Matrix) and Page 2 (ETL Audit).
-6. Save as `powerbi/RupeeLedger_Budget_Dashboard.pbix` and commit alongside this specification.
+6. Save as `powerbi/ArthLedger_Budget_Dashboard.pbix` and commit alongside this specification.

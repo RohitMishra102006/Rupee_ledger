@@ -1,0 +1,7 @@
+Running standalone reconciliation verification for 2026-05 to 2026-08.
+
+[PASS] 2026-05: variance INR 0.00
+[PASS] 2026-06: variance INR 0.00
+[PASS] 2026-07: variance INR 0.00
+[PASS] 2026-08: variance INR 0.00
+[PASS] Exact duplicate removal, refund preservation, category normalization, and month-end boundary checks completed.

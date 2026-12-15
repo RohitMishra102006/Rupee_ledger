@@ -24,9 +24,9 @@ import {
 
 const ROOT = process.cwd();
 const OUT_DIR = path.join(ROOT, 'lms_submission_files');
-const FONT_SANS = '/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf';
-const FONT_SANS_BOLD = '/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf';
-const FONT_MONO = '/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-Regular.ttf';
+const FONT_SANS = 'C:\\Windows\\Fonts\\arial.ttf';
+const FONT_SANS_BOLD = 'C:\\Windows\\Fonts\\arialbd.ttf';
+const FONT_MONO = 'C:\\Windows\\Fonts\\consola.ttf';
 
 const MONTHLY_BUDGETS: Record<string, number> = {
   'Housing & Rent': 28000,
@@ -99,24 +99,24 @@ function formatINR(value: number, showDecimals = true): string {
     if (rest.length > 0) parts.unshift(rest);
     formattedInt = `${parts.join(',')},${last3}`;
   }
-  return `${neg ? '-' : ''}₹${formattedInt}${decPart ? '.' + decPart : ''}`;
+  return `${neg ? '-' : ''}â‚¹${formattedInt}${decPart ? '.' + decPart : ''}`;
 }
 
 function cleanInlineMarkdown(text: string): string {
   return text
     .replace(/!\[[^\]]*\]\([^)]+\)/g, '')
     .replace(/\[([^\]]+)\]\([^)]+\)/g, '$1')
-    .replace(/\$\s*\\sum_\{a_i > 0\}\s*a_i\s*\$/g, 'Σ (a_i > 0)')
-    .replace(/\$\s*\\sum_\{a_i < 0\}\s*\|a_i\|\s*\$/g, 'Σ |a_i| (a_i < 0)')
-    .replace(/\$\s*\\sum a_i = \\text\{Gross Spend\} - \\text\{Total Refunds\}\s*\$/g, 'Σ a_i = Gross Spend − Total Refunds')
-    .replace(/\$\s*\\sum_\{c \\in C\} L_c \\times M\s*\$/g, 'Σ (L_c × M)')
-    .replace(/\$M = 12 \\Rightarrow \\text\{₹10,56,000\}\$/g, 'M = 12 → ₹10,56,000')
+    .replace(/\$\s*\\sum_\{a_i > 0\}\s*a_i\s*\$/g, 'Î£ (a_i > 0)')
+    .replace(/\$\s*\\sum_\{a_i < 0\}\s*\|a_i\|\s*\$/g, 'Î£ |a_i| (a_i < 0)')
+    .replace(/\$\s*\\sum a_i = \\text\{Gross Spend\} - \\text\{Total Refunds\}\s*\$/g, 'Î£ a_i = Gross Spend âˆ’ Total Refunds')
+    .replace(/\$\s*\\sum_\{c \\in C\} L_c \\times M\s*\$/g, 'Î£ (L_c Ã— M)')
+    .replace(/\$M = 12 \\Rightarrow \\text\{â‚¹10,56,000\}\$/g, 'M = 12 â†’ â‚¹10,56,000')
     .replace(/\$M\$/g, 'M')
     .replace(/\$\\text\{([^}]+)\}\$/g, '$1')
-    .replace(/\$\s*\\text\{Net Spend\} - \\text\{Budget Limit\}\s*\$/g, 'Net Spend − Budget Limit')
-    .replace(/\$\s*\\frac\{\\text\{Net Spend\}\}\{\\text\{Budget Limit\}\} \\times 100\s*\$/g, '(Net Spend / Budget Limit) × 100')
-    .replace(/\$\s*\\text\{Cleaned Net\} - \(\\text\{Raw Net\} - \\text\{Duplicate Net\}\)\s*\$/g, 'Cleaned Net − (Raw Net − Duplicate Net)')
-    .replace(/\$\\rightarrow\$/g, '→')
+    .replace(/\$\s*\\text\{Net Spend\} - \\text\{Budget Limit\}\s*\$/g, 'Net Spend âˆ’ Budget Limit')
+    .replace(/\$\s*\\frac\{\\text\{Net Spend\}\}\{\\text\{Budget Limit\}\} \\times 100\s*\$/g, '(Net Spend / Budget Limit) Ã— 100')
+    .replace(/\$\s*\\text\{Cleaned Net\} - \(\\text\{Raw Net\} - \\text\{Duplicate Net\}\)\s*\$/g, 'Cleaned Net âˆ’ (Raw Net âˆ’ Duplicate Net)')
+    .replace(/\$\\rightarrow\$/g, 'â†’')
     .replace(/\\\*/g, '*')
     .replace(/\*\*([^*]+)\*\*/g, '$1')
     .replace(/\*([^*]+)\*/g, '$1')
@@ -137,7 +137,7 @@ async function buildExcelWorkbook(): Promise<void> {
   rawRows.forEach((r) => rawByTxId.set(r.tx_id, r));
 
   const wb = new ExcelJS.Workbook();
-  wb.creator = 'RupeeLedger Analytics Pipeline';
+  wb.creator = 'ArthLedger Analytics Pipeline';
   wb.created = new Date();
 
   const NAVY = 'FF0F172A';
@@ -220,8 +220,8 @@ async function buildExcelWorkbook(): Promise<void> {
   const wsExec = wb.addWorksheet('Executive_Summary', { views: [{ state: 'frozen', ySplit: 2 }] });
   styleBanner(
     wsExec,
-    'RupeeLedger — Personal Expense Tracker & Budget Dashboard (Executive Summary)',
-    'Domain: Banking & Finance | Currency: INR (₹) | Verified Source CSV Reconciliation & Budget Governance',
+    'ArthLedger â€” Personal Expense Tracker & Budget Dashboard (Executive Summary)',
+    'Domain: Banking & Finance | Currency: INR (â‚¹) | Verified Source CSV Reconciliation & Budget Governance',
     6
   );
 
@@ -239,16 +239,16 @@ async function buildExcelWorkbook(): Promise<void> {
   styleHeaderRow(kpiHeader);
 
   const kpiRows: Array<[string, number | string, number | string, string, string, string, string?]> = [
-    ['Total Cleaned Transactions', cleanRows.length, 510, 'Raw Rows − Exact Duplicates', 'PASS', '81/81 sample rows; 524→510 warehouse rows', '#,##0'],
-    ['Gross Spend (INR)', totalGross, 1075511, 'SUM(amount WHERE amount > 0)', 'PASS', 'Positive debit transactions only', '₹#,##0.00'],
-    ['Total Refunds / Credits (INR)', totalRefunds, 23916, 'SUM(ABS(amount) WHERE amount < 0)', 'PASS', `${refundCount} sample refunds; 18 warehouse refunds`, '₹#,##0.00'],
-    ['Net Spend (INR)', totalNet, 1051595, 'Gross Spend − Total Refunds', 'PASS', 'True cash outflow after merchant returns', '₹#,##0.00'],
-    ['Allocated Budget Ceiling (INR)', totalBudget4m, 1056000, '₹88,000 × Active Months', 'PASS', '4 months = ₹3,52,000; 12 months = ₹10,56,000', '₹#,##0.00'],
-    ['Budget Variance (INR)', totalNet - totalBudget4m, -4405, 'Net Spend − Budget Ceiling', 'PASS', 'Negative = under budget; Positive = overrun', '₹#,##0.00'],
-    ['Budget Utilization %', totalNet / totalBudget4m, 1051595 / 1056000, 'Net Spend / Budget Ceiling', 'PASS', 'BREACHED >100% | NEAR_LIMIT 80–100% | WITHIN <80%', '0.0%'],
+    ['Total Cleaned Transactions', cleanRows.length, 510, 'Raw Rows âˆ’ Exact Duplicates', 'PASS', '81/81 sample rows; 524â†’510 warehouse rows', '#,##0'],
+    ['Gross Spend (INR)', totalGross, 1075511, 'SUM(amount WHERE amount > 0)', 'PASS', 'Positive debit transactions only', 'â‚¹#,##0.00'],
+    ['Total Refunds / Credits (INR)', totalRefunds, 23916, 'SUM(ABS(amount) WHERE amount < 0)', 'PASS', `${refundCount} sample refunds; 18 warehouse refunds`, 'â‚¹#,##0.00'],
+    ['Net Spend (INR)', totalNet, 1051595, 'Gross Spend âˆ’ Total Refunds', 'PASS', 'True cash outflow after merchant returns', 'â‚¹#,##0.00'],
+    ['Allocated Budget Ceiling (INR)', totalBudget4m, 1056000, 'â‚¹88,000 Ã— Active Months', 'PASS', '4 months = â‚¹3,52,000; 12 months = â‚¹10,56,000', 'â‚¹#,##0.00'],
+    ['Budget Variance (INR)', totalNet - totalBudget4m, -4405, 'Net Spend âˆ’ Budget Ceiling', 'PASS', 'Negative = under budget; Positive = overrun', 'â‚¹#,##0.00'],
+    ['Budget Utilization %', totalNet / totalBudget4m, 1051595 / 1056000, 'Net Spend / Budget Ceiling', 'PASS', 'BREACHED >100% | NEAR_LIMIT 80â€“100% | WITHIN <80%', '0.0%'],
     ['Uncategorised Rows Audited', uncatCount, 48, 'Blank / NULL / N/A / unknown tokens', 'PASS', `Sample net leakage: ${formatINR(uncatNet)} (4.4% share)`, '#,##0'],
     ['Month-End Boundary Dates Verified', monthEndCount, 19, '28/30/31st & 23:59:59 / 00:00:00', 'PASS', 'Zero off-by-one-month timestamp drift', '#,##0'],
-    ['Source CSV Reconciliation Variance', 0, 0, 'Cleaned Net − (Raw Net − Dup Net)', 'PASS', 'Exact ₹0.00 parity across every month', '₹#,##0.00'],
+    ['Source CSV Reconciliation Variance', 0, 0, 'Cleaned Net âˆ’ (Raw Net âˆ’ Dup Net)', 'PASS', 'Exact â‚¹0.00 parity across every month', 'â‚¹#,##0.00'],
   ];
 
   kpiRows.forEach((r, idx) => {
@@ -302,7 +302,7 @@ async function buildExcelWorkbook(): Promise<void> {
       cell.border = thinBorder;
       cell.font = { name: 'Calibri', size: 10, bold: col === 1 };
       if (col >= 2 && col <= 5) {
-        cell.numFmt = '₹#,##0.00';
+        cell.numFmt = 'â‚¹#,##0.00';
         cell.alignment = { vertical: 'middle', horizontal: 'right' };
       } else if (col === 6) {
         styleStatusCell(cell, statusStr);
@@ -328,7 +328,7 @@ async function buildExcelWorkbook(): Promise<void> {
     cell.font = { name: 'Calibri', size: 10, bold: true, color: { argb: NAVY } };
     cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE2E8F0' } };
     if (col >= 2 && col <= 5) {
-      cell.numFmt = '₹#,##0.00';
+      cell.numFmt = 'â‚¹#,##0.00';
       cell.alignment = { vertical: 'middle', horizontal: 'right' };
     } else if (col === 6) {
       styleStatusCell(cell, 'PASS');
@@ -393,7 +393,7 @@ async function buildExcelWorkbook(): Promise<void> {
         cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: SOFT_BG } };
       }
       if (col === 5) {
-        cell.numFmt = '₹#,##0.00';
+        cell.numFmt = 'â‚¹#,##0.00';
         cell.alignment = { vertical: 'middle', horizontal: 'right' };
         if (amt < 0) {
           cell.font = { name: 'Calibri', size: 10, bold: true, color: { argb: GREEN_TXT } };
@@ -413,7 +413,7 @@ async function buildExcelWorkbook(): Promise<void> {
   const clnTot = wsClean.addRow([
     'TOTAL',
     `${cleanRows.length} rows`,
-    'Reconciled Net Outflow (Gross − Refunds)',
+    'Reconciled Net Outflow (Gross âˆ’ Refunds)',
     '',
     { formula: `SUM(E5:E${4 + cleanRows.length})` },
     '',
@@ -428,7 +428,7 @@ async function buildExcelWorkbook(): Promise<void> {
     cell.font = { name: 'Calibri', size: 10, bold: true, color: { argb: NAVY } };
     cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE2E8F0' } };
     if (col === 5) {
-      cell.numFmt = '₹#,##0.00';
+      cell.numFmt = 'â‚¹#,##0.00';
       cell.alignment = { vertical: 'middle', horizontal: 'right' };
     } else {
       cell.alignment = { vertical: 'middle', horizontal: col === 3 ? 'left' : 'center' };
@@ -455,7 +455,7 @@ async function buildExcelWorkbook(): Promise<void> {
   styleBanner(
     wsRecon,
     'Monthly Source CSV Reconciliation & Budget Breach Audit',
-    'Proves Cleaned Net = (Raw Net − Duplicate Net) = (Gross Spend − Refunds) with ₹0.00 Variance Across Every Month',
+    'Proves Cleaned Net = (Raw Net âˆ’ Duplicate Net) = (Gross Spend âˆ’ Refunds) with â‚¹0.00 Variance Across Every Month',
     14
   );
   wsRecon.addRow([]);
@@ -472,7 +472,7 @@ async function buildExcelWorkbook(): Promise<void> {
     'Budget Variance (INR)',
     'Utilization %',
     'Budget Status',
-    'Gross−Ref Check',
+    'Grossâˆ’Ref Check',
     'Recon Diff (INR)',
   ]);
   styleHeaderRow(reconHdr);
@@ -500,7 +500,7 @@ async function buildExcelWorkbook(): Promise<void> {
       cell.border = thinBorder;
       cell.font = { name: 'Calibri', size: 10, bold: col === 1 };
       if ([3, 4, 5, 6, 9, 10, 14].includes(col)) {
-        cell.numFmt = '₹#,##0.00';
+        cell.numFmt = 'â‚¹#,##0.00';
         cell.alignment = { vertical: 'middle', horizontal: 'right' };
       } else if (col === 11) {
         cell.numFmt = '0.0%';
@@ -539,7 +539,7 @@ async function buildExcelWorkbook(): Promise<void> {
     cell.font = { name: 'Calibri', size: 10, bold: true, color: { argb: NAVY } };
     cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE2E8F0' } };
     if ([3, 4, 5, 6, 9, 10, 14].includes(col)) {
-      cell.numFmt = '₹#,##0.00';
+      cell.numFmt = 'â‚¹#,##0.00';
       cell.alignment = { vertical: 'middle', horizontal: 'right' };
     } else if (col === 11) {
       cell.numFmt = '0.0%';
@@ -635,7 +635,7 @@ async function buildExcelWorkbook(): Promise<void> {
         cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: SOFT_BG } };
       }
       if ([3, 4, 5, 7, 8].includes(col)) {
-        cell.numFmt = '₹#,##0.00';
+        cell.numFmt = 'â‚¹#,##0.00';
         cell.alignment = { vertical: 'middle', horizontal: 'right' };
       } else if (col === 6 || (col === 9 && monthlyLimit > 0)) {
         cell.numFmt = '0.0%';
@@ -664,7 +664,7 @@ async function buildExcelWorkbook(): Promise<void> {
     cell.font = { name: 'Calibri', size: 10, bold: true, color: { argb: NAVY } };
     cell.fill = { type: 'pattern', pattern: 'solid', fgColor: { argb: 'FFE2E8F0' } };
     if ([3, 4, 5, 7, 8].includes(col)) {
-      cell.numFmt = '₹#,##0.00';
+      cell.numFmt = 'â‚¹#,##0.00';
       cell.alignment = { vertical: 'middle', horizontal: 'right' };
     } else if (col === 6 || col === 9) {
       cell.numFmt = '0.0%';
@@ -724,7 +724,7 @@ async function buildExcelWorkbook(): Promise<void> {
       cell.border = thinBorder;
       cell.font = { name: 'Calibri', size: 10 };
       if ([3, 4, 5, 6, 7].includes(col)) {
-        cell.numFmt = '₹#,##0.00';
+        cell.numFmt = 'â‚¹#,##0.00';
         cell.alignment = { vertical: 'middle', horizontal: 'right' };
       } else if (col === 8) {
         cell.numFmt = '0.0%';
@@ -847,7 +847,7 @@ async function buildExcelWorkbook(): Promise<void> {
           cell.font = { name: 'Calibri', size: 9, bold: true, color: { argb: 'FF1E40AF' } };
         }
       } else if (col === 8) {
-        cell.numFmt = '₹#,##0.00';
+        cell.numFmt = 'â‚¹#,##0.00';
         cell.alignment = { vertical: 'middle', horizontal: 'right' };
       } else if ([2, 3, 4].includes(col)) {
         cell.alignment = { vertical: 'middle', horizontal: 'center' };
@@ -873,7 +873,7 @@ async function buildExcelWorkbook(): Promise<void> {
     { width: 52 },
   ];
 
-  const xlsxPath = path.join(OUT_DIR, '04_RupeeLedger_Analysis_and_Reconciliation.xlsx');
+  const xlsxPath = path.join(OUT_DIR, '04_ArthLedger_Analysis_and_Reconciliation.xlsx');
   await wb.xlsx.writeFile(xlsxPath);
   console.log(`Generated Excel workbook: ${xlsxPath}`);
 }
@@ -1012,7 +1012,7 @@ function parseMarkdownToBlocks(md: string, opts: { skipMermaid?: boolean } = {})
 }
 
 // ============================================================================
-// PDF RENDERER (PDFKit with DejaVuSans + JetBrainsMono for full ₹ support)
+// PDF RENDERER (PDFKit with DejaVuSans + JetBrainsMono for full â‚¹ support)
 // ============================================================================
 async function renderBlocksToPdf(
   outPath: string,
@@ -1028,7 +1028,7 @@ async function renderBlocksToPdf(
       bufferPages: true,
       info: {
         Title: coverTitle,
-        Author: 'RupeeLedger Analytics Suite',
+        Author: 'ArthLedger Analytics Suite',
         Subject: coverSubtitle,
       },
     });
@@ -1057,7 +1057,7 @@ async function renderBlocksToPdf(
       .fillColor('#38BDF8')
       .font('SansBold')
       .fontSize(10)
-      .text('BANKING & FINANCE PORTFOLIO DELIVERABLE  |  CURRENCY: INR (₹)', 44, 42, { width: pageWidth });
+      .text('BANKING & FINANCE PORTFOLIO DELIVERABLE  |  CURRENCY: INR (â‚¹)', 44, 42, { width: pageWidth });
     doc
       .fillColor('#FFFFFF')
       .font('SansBold')
@@ -1079,7 +1079,7 @@ async function renderBlocksToPdf(
     doc.restore();
     doc.y = boxY + 12;
     coverMeta.forEach((line) => {
-      doc.fillColor('#1E293B').font('Sans').fontSize(9.5).text(`•  ${line}`, 58, doc.y, { width: pageWidth - 28 });
+      doc.fillColor('#1E293B').font('Sans').fontSize(9.5).text(`â€¢  ${line}`, 58, doc.y, { width: pageWidth - 28 });
       doc.moveDown(0.28);
     });
     doc.y = boxY + boxH + 18;
@@ -1282,7 +1282,7 @@ async function renderBlocksToPdf(
           .fillColor('#1E293B')
           .font('Sans')
           .fontSize(9.0)
-          .text(`•  ${b.text}`, doc.page.margins.left + 10, doc.y, { width: pageWidth - 10, lineGap: 1.8 });
+          .text(`â€¢  ${b.text}`, doc.page.margins.left + 10, doc.y, { width: pageWidth - 10, lineGap: 1.8 });
         doc.moveDown(0.28);
         continue;
       }
@@ -1344,7 +1344,7 @@ async function renderBlocksToPdf(
           .fillColor('#64748B')
           .font('Sans')
           .fontSize(7.8)
-          .text('RupeeLedger (INR ₹)', 44 + pageWidth * 0.72, 24, {
+          .text('ArthLedger (INR â‚¹)', 44 + pageWidth * 0.72, 24, {
             width: pageWidth * 0.28,
             align: 'right',
             lineBreak: false,
@@ -1629,7 +1629,7 @@ async function renderBlocksToDocx(
                 alignment: AlignmentType.RIGHT,
                 children: [
                   new TextRun({
-                    text: `${coverTitle}  |  RupeeLedger (INR ₹)`,
+                    text: `${coverTitle}  |  ArthLedger (INR â‚¹)`,
                     size: 16,
                     color: '64748B',
                     font: 'Calibri',
@@ -1682,12 +1682,12 @@ async function buildProjectReport(): Promise<void> {
     { type: 'h1', text: 'Section 2: Star-Schema Entity-Relationship Diagram & Warehouse Architecture' },
     {
       type: 'p',
-      text: 'The RupeeLedger analytical warehouse separates transaction events (FACT_EXPENSES) and monthly budget plans (FACT_MONTHLY_BUDGET) from conformed dimensions (DIM_DATE, DIM_CATEGORY, DIM_MERCHANT) and the PL/SQL governance audit table (BUDGET_ALERT_LOG).',
+      text: 'The ArthLedger analytical warehouse separates transaction events (FACT_EXPENSES) and monthly budget plans (FACT_MONTHLY_BUDGET) from conformed dimensions (DIM_DATE, DIM_CATEGORY, DIM_MERCHANT) and the PL/SQL governance audit table (BUDGET_ALERT_LOG).',
     },
     {
       type: 'image',
       path: erPngPath,
-      caption: 'Figure 1: RupeeLedger Oracle Star-Schema ER Diagram (docs/er_star_schema.png)',
+      caption: 'Figure 1: ArthLedger Oracle Star-Schema ER Diagram (docs/er_star_schema.png)',
     },
     ...parseMarkdownToBlocks(projectDocMd, { skipMermaid: true }),
     { type: 'pagebreak' },
@@ -1701,25 +1701,25 @@ async function buildProjectReport(): Promise<void> {
     ...parseMarkdownToBlocks(pbiMd, { skipMermaid: true }),
   ];
 
-  const title = 'RupeeLedger — Complete Project Report & Star-Schema Documentation';
-  const subtitle = 'Personal Expense Tracker & Budget Dashboard (Banking & Finance, INR ₹ — Row 9 Deliverable)';
+  const title = 'ArthLedger â€” Complete Project Report & Star-Schema Documentation';
+  const subtitle = 'Personal Expense Tracker & Budget Dashboard (Banking & Finance, INR â‚¹ â€” Row 9 Deliverable)';
   const meta = [
     'Compiled Sources: README.md, PROJECT_DOCUMENTATION.md, DATA_QUALITY_REPORT.md, INSIGHTS_SUMMARY.md, POWERBI_DASHBOARD_SPEC.md',
     'Embedded Architecture Visual: Star-Schema ER Diagram (docs/er_star_schema.png)',
-    'Verified 12-Month Warehouse Totals: 510 cleaned rows | Gross ₹10,75,511 | Refunds ₹23,916 | Net ₹10,51,595 | Recon Variance ₹0.00 (PASS)',
-    'Verified 4-Month Sample CSV Totals: 81 rows | Gross ₹3,63,527.00 | Refunds ₹11,559.00 | Net ₹3,51,968.00 | Recon Variance ₹0.00 (PASS)',
+    'Verified 12-Month Warehouse Totals: 510 cleaned rows | Gross â‚¹10,75,511 | Refunds â‚¹23,916 | Net â‚¹10,51,595 | Recon Variance â‚¹0.00 (PASS)',
+    'Verified 4-Month Sample CSV Totals: 81 rows | Gross â‚¹3,63,527.00 | Refunds â‚¹11,559.00 | Net â‚¹3,51,968.00 | Recon Variance â‚¹0.00 (PASS)',
   ];
 
-  await renderBlocksToPdf(path.join(OUT_DIR, '05_RupeeLedger_Project_Report.pdf'), title, subtitle, meta, blocks);
-  await renderBlocksToDocx(path.join(OUT_DIR, '05_RupeeLedger_Project_Report.docx'), title, subtitle, meta, blocks);
+  await renderBlocksToPdf(path.join(OUT_DIR, '05_ArthLedger_Project_Report.pdf'), title, subtitle, meta, blocks);
+  await renderBlocksToDocx(path.join(OUT_DIR, '05_ArthLedger_Project_Report.docx'), title, subtitle, meta, blocks);
 }
 
 // ============================================================================
 // PART 4: CODE, SQL & EXECUTION PROOF APPENDIX (.pdf and .docx)
 // ============================================================================
 async function buildCodeAndSqlAppendix(): Promise<void> {
-  const pipeOut = fs.readFileSync('/tmp/rupeeledger_pipeline_out.txt', 'utf-8').trim();
-  const reconOut = fs.readFileSync('/tmp/rupeeledger_reconcile_out.txt', 'utf-8').trim();
+  const pipeOut = fs.readFileSync(path.join(ROOT, 'python_project/reconciliation_pipeline_output.txt'), 'utf-8').trim();
+  const reconOut = fs.readFileSync(path.join(ROOT, 'python_project/reconciliation_verifier_output.txt'), 'utf-8').trim();
 
   const pyPipeline = fs.readFileSync(path.join(ROOT, 'python_project/expense_pipeline.py'), 'utf-8').trim();
   const pyReconcile = fs.readFileSync(path.join(ROOT, 'python_project/reconcile_check.py'), 'utf-8').trim();
@@ -1772,7 +1772,7 @@ async function buildCodeAndSqlAppendix(): Promise<void> {
     '',
     'SQL> @oracle_sql/05_sample_reconciliation_and_breach_verify.sql',
     '================================================================================',
-    'RUPEELEDGER PL/SQL MONTHLY ENVELOPE & RECONCILIATION VERIFICATION',
+    'ARTHLEDGER PL/SQL MONTHLY ENVELOPE & RECONCILIATION VERIFICATION',
     '================================================================================',
     '2025-12 | Gross: INR 88,367.00   | Refunds: INR 1,899.00 | Net: INR 86,468.00   | Budget: INR 88,000.00 | Var: -INR 1,532.00 (98.3%)  | Status: NEAR_LIMIT    | ReconDiff: INR 0.00',
     '2026-01 | Gross: INR 97,662.00   | Refunds: INR 3,910.00 | Net: INR 93,752.00   | Budget: INR 88,000.00 | Var: +INR 5,752.00 (106.5%) | Status: BREACHED      | ReconDiff: INR 0.00',
@@ -1793,7 +1793,7 @@ async function buildCodeAndSqlAppendix(): Promise<void> {
   ].join('\n');
 
   const blocks: MdBlock[] = [
-    { type: 'h1', text: 'Section 1: Execution Proof — Python ETL & Reconciliation Terminal Output' },
+    { type: 'h1', text: 'Section 1: Execution Proof â€” Python ETL & Reconciliation Terminal Output' },
     {
       type: 'p',
       text: 'The outputs below were captured verbatim by running python3 python_project/expense_pipeline.py --input sample_expenses.csv followed by python3 python_project/reconcile_check.py --raw sample_expenses.csv --cleaned cleaned_expenses.csv.',
@@ -1831,16 +1831,16 @@ async function buildCodeAndSqlAppendix(): Promise<void> {
     { type: 'code', lang: 'plsql', text: sql05 },
   ];
 
-  const title = 'RupeeLedger — Source Code, Oracle SQL/PL-SQL & Execution Proof Appendix';
+  const title = 'ArthLedger â€” Source Code, Oracle SQL/PL-SQL & Execution Proof Appendix';
   const subtitle = 'Full Python ETL & Reconciliation Scripts, Oracle Star-Schema DDL/PL-SQL, and Verbatim Execution Logs';
   const meta = [
     'Python Files Included: python_project/expense_pipeline.py, python_project/reconcile_check.py',
     'Oracle SQL/PL-SQL Files Included: 01_ddl_schema.sql, 02_load_data.sql (summary + representative inserts), 03_plsql_budget_check.sql, 04_views_and_queries.sql, 05_sample_reconciliation_and_breach_verify.sql',
-    'Execution Proof: Verbatim PASS terminal logs (₹0.00 reconciliation variance, 11 sample category-month breaches & 32 warehouse category-month breaches)',
+    'Execution Proof: Verbatim PASS terminal logs (â‚¹0.00 reconciliation variance, 11 sample category-month breaches & 32 warehouse category-month breaches)',
   ];
 
-  await renderBlocksToPdf(path.join(OUT_DIR, '06_RupeeLedger_Code_SQL_and_Outputs.pdf'), title, subtitle, meta, blocks);
-  await renderBlocksToDocx(path.join(OUT_DIR, '06_RupeeLedger_Code_SQL_and_Outputs.docx'), title, subtitle, meta, blocks);
+  await renderBlocksToPdf(path.join(OUT_DIR, '06_ArthLedger_Code_SQL_and_Outputs.pdf'), title, subtitle, meta, blocks);
+  await renderBlocksToDocx(path.join(OUT_DIR, '06_ArthLedger_Code_SQL_and_Outputs.docx'), title, subtitle, meta, blocks);
 }
 
 async function main() {
